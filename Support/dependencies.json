@@ -1,8 +1,8 @@
 {
   "swift": {
     "repository": "HaishinKit/HaishinKit.swift",
-    "revision": "047929455583f65ea5b9ee18b8bb9e39161dd290",
-    "version": "2.3.1"
+    "revision": "18f8d724860ff56f67c4fe7a16412a4413b3a6d4",
+    "version": "2.3.3"
   },
   "android": {
     "repository": "HaishinKit/HaishinKit.kt",
