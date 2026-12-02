@@ -11,8 +11,14 @@ requested.each do |kind|
   abort "Missing #{directory}; check out #{versions.fetch(kind).fetch('repository')} at #{versions.fetch(kind).fetch('revision')}" unless File.directory?(directory)
   marker = kind == 'swift' ? 'HaishinKit/Sources/Codec/VideoCodecProbe.swift' : 'app/vqmetrix/src/main/java/com/haishinkit/app/vqmetrix/MixerCapture.kt'
   ready = File.file?(File.join(directory, marker))
-  if kind == 'android' && ready
-    ready = File.read(File.join(directory, 'app/vqmetrix/build.gradle.kts')).include?('com.github.HaishinKit:VQMetrix:')
+  if kind == 'android'
+    head,status = Open3.capture2('git','rev-parse','HEAD', chdir: directory)
+    abort "Wrong #{name} revision; check out #{versions.fetch(kind).fetch('revision')}" unless status.success? && head.strip == versions.fetch(kind).fetch('revision')
+    manifest = File.join(directory, 'app/vqmetrix/build.gradle.kts')
+    ready &&= File.file?(manifest) && File.read(manifest).include?('com.github.HaishinKit:VQMetrix:')
+    abort "Missing the released #{name} Example capture module; the legacy Android patch must not be applied to this revision." unless ready
+    puts "Verified #{name} #{versions.fetch(kind).fetch('version')} Example adapter; no development patch is required."
+    next
   end
   if kind == 'swift' && ready
     manifest = File.read(File.join(directory, 'Package.swift'))

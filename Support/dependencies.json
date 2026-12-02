@@ -6,6 +6,7 @@
   },
   "android": {
     "repository": "HaishinKit/HaishinKit.kt",
-    "revision": "8ea2b3e8abf6b46473c1e42e0c7f41963857aab8"
+    "revision": "6371cbabfdd2605990aa4607c568b28dece97c59",
+    "version": "0.21.2"
   }
 }
