@@ -50,6 +50,10 @@ VQMetrix checkout. For source development, use
 `-PvqmetrixTransferDir=/absolute/path/VQMetrix/Android/transfer` from HaishinKit.kt.
 The old `producer` directory is retained as a migration reference and is not published.
 
+The optional development checkout is pinned to HaishinKit.kt 0.21.2, whose
+Example already contains the capture adapter. See the
+[adapter migration and verification notes](../docs/android-adapter.md).
+
 From this directory, with JDK 17+ and Android SDK 37:
 
 ```sh
