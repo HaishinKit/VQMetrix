@@ -68,9 +68,10 @@ streaming performance with evaluation disabled separately to quantify overhead.
 ## Build and releases
 
 Check out the sibling dependencies at the immutable revisions in `Support/dependencies.json`,
-then run `ruby Scripts/prepare_dependencies.rb`. This applies the included development
-adapters only when needed: the external Swift codec probe and Android Example integration.
-These APIs are not yet assumed to exist in a published HaishinKit release.
+then run `ruby Scripts/prepare_dependencies.rb`. This applies the external Swift codec
+probe adapter only when needed. For Android, HaishinKit.kt 0.21.2 already includes the
+Example capture integration: preparation verifies the exact pinned revision and the
+existing module without applying the legacy Android patch.
 
 macOS: `brew install libvmaf pkgconf`, then `ruby Scripts/build_app.rb`.
 Android: `cd ../HaishinKit.kt && ./gradlew :app:assembleDebug` with JDK 17+ and SDK 37.

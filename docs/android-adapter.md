@@ -11,9 +11,10 @@ debug MCP server and composition-capture hooks absent from its common ancestor
 with 0.21.2. Those files must not be blindly copied onto the release: 0.21.2
 contains the newer optional MCP library and preserves the sample's
 `DebugFrameCapture.attach` / `detach` lifecycle through its MCP adapter.
-The old ad-hoc debug server and smoke script are not restored; use the release's
-authenticated MCP server and documented tool interface. Live MCP behavior is
-not established by the build checks below.
+The old ad-hoc debug server is superseded by the release's authenticated MCP
+server. The `app/scripts/mcp_smoke.rb` script is retained in the release; use it
+with the authentication and connection instructions in the release's `app/README.md`.
+Live MCP behavior is not established by the build checks below.
 
 The VQMetrix Example integration was incorporated upstream in
 `f71240b9` (HaishinKit.kt PR #470), including camera/MediaProjection capture,
